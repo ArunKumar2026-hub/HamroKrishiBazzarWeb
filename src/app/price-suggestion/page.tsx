@@ -1,9 +1,11 @@
+
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import Link from 'next/link';
 import PageContainer from '@/components/shared/PageContainer';
 import LoadingSpinner from '@/components/shared/LoadingSpinner';
 import ErrorDisplay from '@/components/shared/ErrorDisplay';
@@ -15,7 +17,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { NEPAL_DISTRICTS, PRODUCT_FRESHNESS_OPTIONS } from '@/lib/constants';
 import type { PriceSuggestion } from '@/types';
 import { suggestProductPriceAction } from './actions';
-import { Wand2, Tag, MapPin, Sparkles } from 'lucide-react';
+import { Wand2, Tag, MapPin, Sparkles, AlertTriangle } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
 
 const formSchema = z.object({
   commodity: z.string().min(2, { message: "Commodity name must be at least 2 characters." }),
@@ -26,6 +29,7 @@ const formSchema = z.object({
 type PriceSuggestionFormValues = z.infer<typeof formSchema>;
 
 export default function PriceSuggestionPage() {
+  const { isFarmerLoggedIn } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [suggestion, setSuggestion] = useState<PriceSuggestion | null>(null);
@@ -51,6 +55,27 @@ export default function PriceSuggestionPage() {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (!isFarmerLoggedIn) {
+    return (
+      <PageContainer>
+        <Card className="max-w-md mx-auto mt-10 text-center shadow-xl">
+          <CardHeader>
+            <AlertTriangle size={48} className="mx-auto text-destructive mb-2" />
+            <CardTitle className="font-headline text-2xl">Access Denied</CardTitle>
+            <CardDescription>
+              You need to be logged in as a farmer to use the Price Suggestion tool.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild className="w-full max-w-xs">
+              <Link href="/login">Login as Farmer</Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </PageContainer>
+    );
   }
 
   return (
