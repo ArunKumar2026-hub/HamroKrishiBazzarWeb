@@ -1,3 +1,4 @@
+
 "use server";
 
 import { getTrendingProducts, type TrendingProductsInput, type TrendingProductsOutput } from '@/ai/flows/trending-products';
@@ -10,8 +11,8 @@ export async function getTrendingProductsAction(input: TrendingProductsInput): P
   } catch (error) {
     console.error("Error in getTrendingProductsAction:", error);
     if (error instanceof Error) {
-        throw new Error(`Failed to get trending products: ${error.message}`);
+        throw new Error(`ट्रेन्डिङ उत्पादनहरू प्राप्त गर्न असफल: ${error.message}`);
     }
-    throw new Error("An unexpected error occurred while fetching trending products.");
+    throw new Error("ट्रेन्डिङ उत्पादनहरू ल्याउँदा एक अप्रत्याशित त्रुटि भयो।");
   }
 }

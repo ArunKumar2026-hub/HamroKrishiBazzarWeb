@@ -14,18 +14,18 @@ export default function RegisterPage() {
         <Card className="shadow-xl">
           <CardHeader className="text-center">
             <UserPlus size={48} className="mx-auto text-primary mb-2" />
-            <CardTitle className="font-headline text-3xl">Register</CardTitle>
-            <CardDescription>Create your HamroKrishiBazzar account.</CardDescription>
+            <CardTitle className="font-headline text-3xl">दर्ता गर्नुहोस्</CardTitle>
+            <CardDescription>आफ्नो हाम्रोकृषिबजार खाता सिर्जना गर्नुहोस्।</CardDescription>
           </CardHeader>
           <CardContent className="text-center">
             <p className="mb-4 text-muted-foreground">
-              Farmer and Wholesaler registration will be available soon.
+              किसान र थोक बिक्रेता दर्ता चाँडै उपलब्ध हुनेछ।
             </p>
             <p className="mb-6 text-muted-foreground">
-              For now, you can simulate login as a farmer.
+              अहिलेको लागि, तपाईं किसानको रूपमा लगइन गर्न सक्नुहुन्छ।
             </p>
             <Button asChild className="w-full max-w-xs">
-              <Link href="/login">Go to Login</Link>
+              <Link href="/login">लगइनमा जानुहोस्</Link>
             </Button>
           </CardContent>
         </Card>

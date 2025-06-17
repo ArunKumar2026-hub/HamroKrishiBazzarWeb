@@ -7,8 +7,8 @@ import Footer from '@/components/layout/Footer';
 import { AuthProvider } from '@/contexts/AuthContext';
 
 export const metadata: Metadata = {
-  title: 'HamroKrishiBazzar - Fresh Produce Marketplace',
-  description: 'Connecting farmers and buyers across Nepal.',
+  title: 'हाम्रोकृषिबजार - ताजा कृषि उपजको बजार',
+  description: 'नेपालभरिका किसान र क्रेताहरूलाई जोड्दै।',
 };
 
 export default function RootLayout({
@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ne">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

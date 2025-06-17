@@ -21,9 +21,9 @@ import { Wand2, Tag, MapPin, Sparkles, AlertTriangle } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
 const formSchema = z.object({
-  commodity: z.string().min(2, { message: "Commodity name must be at least 2 characters." }),
-  freshness: z.string().min(1, { message: "Please select freshness." }),
-  region: z.string().min(1, { message: "Please select a region." }),
+  commodity: z.string().min(2, { message: "वस्तुको नाम कम्तिमा २ अक्षरको हुनुपर्छ।" }),
+  freshness: z.string().min(1, { message: "कृपया ताजगी चयन गर्नुहोस्।" }),
+  region: z.string().min(1, { message: "कृपया एक क्षेत्र चयन गर्नुहोस्।" }),
 });
 
 type PriceSuggestionFormValues = z.infer<typeof formSchema>;
@@ -51,7 +51,12 @@ export default function PriceSuggestionPage() {
       const result = await suggestProductPriceAction(values);
       setSuggestion(result);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An unknown error occurred.");
+      const errorMessage = err instanceof Error ? err.message : "अज्ञात त्रुटि भयो।";
+      if (errorMessage.startsWith("Failed to get price suggestion:")) {
+        setError(`मूल्य सुझाव प्राप्त गर्न असफल: ${errorMessage.substring("Failed to get price suggestion:".length).trim()}`);
+      } else {
+        setError(errorMessage);
+      }
     } finally {
       setLoading(false);
     }
@@ -63,14 +68,14 @@ export default function PriceSuggestionPage() {
         <Card className="max-w-md mx-auto mt-10 text-center shadow-xl">
           <CardHeader>
             <AlertTriangle size={48} className="mx-auto text-destructive mb-2" />
-            <CardTitle className="font-headline text-2xl">Access Denied</CardTitle>
+            <CardTitle className="font-headline text-2xl">पहुँच अस्वीकृत</CardTitle>
             <CardDescription>
-              You need to be logged in as a farmer to use the Price Suggestion tool.
+              मूल्य सुझाव उपकरण प्रयोग गर्न तपाईं किसानको रूपमा लग इन हुन आवश्यक छ।
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild className="w-full max-w-xs">
-              <Link href="/login">Login as Farmer</Link>
+              <Link href="/login">किसानको रूपमा लगइन गर्नुहोस्</Link>
             </Button>
           </CardContent>
         </Card>
@@ -84,8 +89,8 @@ export default function PriceSuggestionPage() {
         <Card className="shadow-xl">
           <CardHeader className="text-center">
             <Wand2 size={48} className="mx-auto text-primary mb-2" />
-            <CardTitle className="font-headline text-3xl">AI Price Suggestion</CardTitle>
-            <CardDescription>Get an AI-powered price suggestion for your agricultural products based on market trends.</CardDescription>
+            <CardTitle className="font-headline text-3xl">एआई मूल्य सुझाव</CardTitle>
+            <CardDescription>बजार प्रवृत्तिहरूमा आधारित तपाईंको कृषि उत्पादनहरूको लागि एआई-संचालित मूल्य सुझाव प्राप्त गर्नुहोस्।</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -95,9 +100,9 @@ export default function PriceSuggestionPage() {
                   name="commodity"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Commodity Name (e.g., Tomato, Rice)</FormLabel>
+                      <FormLabel>वस्तुको नाम (उदाहरण: टमाटर, चामल)</FormLabel>
                       <FormControl>
-                        <Input placeholder="Enter product name" {...field} />
+                        <Input placeholder="उत्पादनको नाम प्रविष्ट गर्नुहोस्" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -108,17 +113,19 @@ export default function PriceSuggestionPage() {
                   name="freshness"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Freshness</FormLabel>
+                      <FormLabel>ताजगी</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select freshness level" />
+                            <SelectValue placeholder="ताजगीको स्तर चयन गर्नुहोस्" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {PRODUCT_FRESHNESS_OPTIONS.map(option => (
-                            <SelectItem key={option} value={option}>{option}</SelectItem>
-                          ))}
+                          {PRODUCT_FRESHNESS_OPTIONS.map(option => {
+                             const optValue = typeof option === 'object' ? option.value : option;
+                             const optLabel = typeof option === 'object' ? option.label : option;
+                            return <SelectItem key={optValue} value={optValue}>{optLabel}</SelectItem>
+                          })}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -130,11 +137,11 @@ export default function PriceSuggestionPage() {
                   name="region"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Region/District</FormLabel>
+                      <FormLabel>क्षेत्र/जिल्ला</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select region" />
+                            <SelectValue placeholder="क्षेत्र चयन गर्नुहोस्" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -148,7 +155,7 @@ export default function PriceSuggestionPage() {
                   )}
                 />
                 <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? <LoadingSpinner size={20} /> : "Get Price Suggestion"}
+                  {loading ? <LoadingSpinner size={20} /> : "मूल्य सुझाव प्राप्त गर्नुहोस्"}
                 </Button>
               </form>
             </Form>
@@ -160,19 +167,19 @@ export default function PriceSuggestionPage() {
                 <CardHeader>
                   <div className="flex items-center space-x-2">
                     <Sparkles className="text-accent" />
-                    <CardTitle className="font-headline text-2xl text-accent">Price Suggestion Result</CardTitle>
+                    <CardTitle className="font-headline text-2xl text-accent">मूल्य सुझाव परिणाम</CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex items-center text-lg">
                     <Tag size={20} className="mr-2 text-primary" />
-                    <strong>Suggested Price:</strong>
-                    <span className="ml-2 font-semibold text-primary">{new Intl.NumberFormat('en-NP', { style: 'currency', currency: 'NPR' }).format(suggestion.suggestedPrice)}</span>
+                    <strong>सुझाव गरिएको मूल्य:</strong>
+                    <span className="ml-2 font-semibold text-primary">{new Intl.NumberFormat('ne-NP', { style: 'currency', currency: 'NPR' }).format(suggestion.suggestedPrice)}</span>
                   </div>
                   <div className="flex items-start">
                      <MapPin size={20} className="mr-2 mt-1 text-primary shrink-0" />
                     <div>
-                        <strong>Reasoning:</strong>
+                        <strong>तर्क:</strong>
                         <p className="text-sm text-foreground/80">{suggestion.reasoning}</p>
                     </div>
                   </div>

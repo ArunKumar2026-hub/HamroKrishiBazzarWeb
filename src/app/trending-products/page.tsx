@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -11,15 +12,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input'; // Added this import
+import { Input } from '@/components/ui/input';
 import { NEPAL_DISTRICTS } from '@/lib/constants';
 import type { TrendingProduct } from '@/types';
 import { getTrendingProductsAction } from './actions';
 import { TrendingUp, ListChecks, Star } from 'lucide-react';
 
 const formSchema = z.object({
-  district: z.string().min(1, { message: "Please select a district." }),
-  numberOfProducts: z.number().min(1).max(10).default(5),
+  district: z.string().min(1, { message: "कृपया एक जिल्ला चयन गर्नुहोस्।" }),
+  numberOfProducts: z.number().min(1, {message: "कम्तिमा १ उत्पादन हुनुपर्छ।"}).max(10, {message: "बढीमा १० उत्पादनहरू हुन सक्छन्।"}).default(5),
 });
 
 type TrendingProductsFormValues = z.infer<typeof formSchema>;
@@ -48,7 +49,12 @@ export default function TrendingProductsPage() {
       const result = await getTrendingProductsAction(values);
       setTrendingProducts(result);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An unknown error occurred.");
+      const errorMessage = err instanceof Error ? err.message : "अज्ञात त्रुटि भयो।";
+      if (errorMessage.startsWith("Failed to get trending products:")) {
+         setError(`ट्रेन्डिङ उत्पादनहरू प्राप्त गर्न असफल: ${errorMessage.substring("Failed to get trending products:".length).trim()}`);
+      } else {
+        setError(errorMessage);
+      }
     } finally {
       setLoading(false);
     }
@@ -60,8 +66,8 @@ export default function TrendingProductsPage() {
         <Card className="shadow-xl">
           <CardHeader className="text-center">
             <TrendingUp size={48} className="mx-auto text-primary mb-2" />
-            <CardTitle className="font-headline text-3xl">Trending Products</CardTitle>
-            <CardDescription>Discover what's popular in your selected district.</CardDescription>
+            <CardTitle className="font-headline text-3xl">ट्रेन्डिङ उत्पादनहरू</CardTitle>
+            <CardDescription>आफ्नो चयन गरिएको जिल्लामा के लोकप्रिय छ पत्ता लगाउनुहोस्।</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -71,11 +77,11 @@ export default function TrendingProductsPage() {
                   name="district"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Select District</FormLabel>
+                      <FormLabel>जिल्ला चयन गर्नुहोस्</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Choose a district" />
+                            <SelectValue placeholder="एउटा जिल्ला छान्नुहोस्" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -93,7 +99,7 @@ export default function TrendingProductsPage() {
                   name="numberOfProducts"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Number of Products (1-10)</FormLabel>
+                      <FormLabel>उत्पादनहरूको संख्या (१-१०)</FormLabel>
                        <FormControl>
                          <Input 
                             type="number" 
@@ -108,7 +114,7 @@ export default function TrendingProductsPage() {
                   )}
                 />
                 <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? <LoadingSpinner size={20} /> : "Find Trending Products"}
+                  {loading ? <LoadingSpinner size={20} /> : "ट्रेन्डिङ उत्पादनहरू फेला पार्नुहोस्"}
                 </Button>
               </form>
             </Form>
@@ -121,7 +127,7 @@ export default function TrendingProductsPage() {
                   <div className="flex items-center space-x-2">
                     <ListChecks className="text-accent"/>
                     <CardTitle className="font-headline text-2xl text-accent">
-                      Trending in {selectedDistrict}
+                      {selectedDistrict} मा ट्रेन्डिङ
                     </CardTitle>
                   </div>
                 </CardHeader>
@@ -133,13 +139,13 @@ export default function TrendingProductsPage() {
                           <span className="font-medium text-foreground">{product.productName}</span>
                           <div className="flex items-center text-sm text-muted-foreground">
                             <Star size={16} className="mr-1 text-yellow-500 fill-yellow-400" />
-                            <span>Popularity: {product.popularityScore.toFixed(1)}</span>
+                            <span>लोकप्रियता: {product.popularityScore.toLocaleString('ne-NP', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
                           </div>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-center text-muted-foreground">No trending products found for this district currently.</p>
+                    <p className="text-center text-muted-foreground">यस जिल्लाका लागि हाल कुनै ट्रेन्डिङ उत्पादनहरू भेटिएनन्।</p>
                   )}
                 </CardContent>
               </Card>

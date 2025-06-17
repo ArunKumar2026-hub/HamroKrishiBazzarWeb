@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -23,10 +24,30 @@ export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedRegion, setSelectedRegion] = useState<string>('all');
 
+  const translatedProductCategories = useMemo(() => {
+    // Assuming PRODUCT_CATEGORIES is an array of objects {value: 'Vegetables', label: 'तरकारीहरू'}
+    // For now, if PRODUCT_CATEGORIES is just ['Vegetables', ...], we map it to use as value and find translated label
+    // This part might need adjustment based on how PRODUCT_CATEGORIES is structured with translations
+    return PRODUCT_CATEGORIES.map(category => {
+      if (typeof category === 'object' && category.label && category.value) {
+        return category; // Already in the correct format
+      }
+      // If it's a simple string array from constants that got translated
+      return { value: category, label: category }; // Simple mapping if constants.ts now holds Nepali strings
+    });
+  }, []);
+
+
   const filteredProducts = useMemo(() => {
     return mockProducts.filter(product => {
       const matchesSearchTerm = product.name.toLowerCase().includes(searchTerm.toLowerCase()) || product.description?.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
+      // For filtering, we should use the English category value stored in product.category
+      const originalCategoryValue = PRODUCT_CATEGORIES.find(c => 
+        (typeof c === 'object' ? c.label === selectedCategory : c === selectedCategory)
+      );
+      const categoryToFilter = typeof originalCategoryValue === 'object' ? originalCategoryValue.value : originalCategoryValue;
+
+      const matchesCategory = selectedCategory === 'all' || product.category === (categoryToFilter || selectedCategory);
       const matchesRegion = selectedRegion === 'all' || product.location === selectedRegion;
       return matchesSearchTerm && matchesCategory && matchesRegion;
     });
@@ -35,18 +56,18 @@ export default function HomePage() {
   return (
     <PageContainer>
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-headline font-bold text-primary mb-2">Discover Fresh Produce</h1>
-        <p className="text-lg text-muted-foreground">Find the best local products directly from Nepali farmers.</p>
+        <h1 className="text-4xl font-headline font-bold text-primary mb-2">ताजा कृषि उपजहरू</h1>
+        <p className="text-lg text-muted-foreground">नेपाली किसानहरूबाट सिधै उत्कृष्ट स्थानीय उत्पादनहरू फेला पार्नुहोस्।</p>
       </div>
 
       <div className="mb-8 p-6 bg-card rounded-lg shadow-md">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
           <div className="relative">
-             <label htmlFor="search-product" className="block text-sm font-medium text-foreground mb-1">Search Products</label>
+             <label htmlFor="search-product" className="block text-sm font-medium text-foreground mb-1">उत्पादनहरू खोज्नुहोस्</label>
             <Input
               id="search-product"
               type="text"
-              placeholder="e.g., Tomatoes, Apples..."
+              placeholder="उदाहरण: टमाटर, स्याउ..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10"
@@ -54,28 +75,30 @@ export default function HomePage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground mt-3" />
           </div>
           <div>
-            <label htmlFor="category-filter" className="block text-sm font-medium text-foreground mb-1">Filter by Category</label>
+            <label htmlFor="category-filter" className="block text-sm font-medium text-foreground mb-1">श्रेणी अनुसार फिल्टर गर्नुहोस्</label>
             <Select value={selectedCategory} onValueChange={setSelectedCategory}>
               <SelectTrigger id="category-filter" className="w-full">
-                <SelectValue placeholder="All Categories" />
+                <SelectValue placeholder="सबै श्रेणीहरू" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Categories</SelectItem>
-                {PRODUCT_CATEGORIES.map(category => (
-                  <SelectItem key={category} value={category}>{category}</SelectItem>
-                ))}
+                <SelectItem value="all">सबै श्रेणीहरू</SelectItem>
+                {PRODUCT_CATEGORIES.map(category => {
+                  const catValue = typeof category === 'object' ? category.value : category;
+                  const catLabel = typeof category === 'object' ? category.label : category;
+                  return <SelectItem key={catValue} value={catLabel}>{catLabel}</SelectItem>;
+                })}
               </SelectContent>
             </Select>
           </div>
           <div>
-            <label htmlFor="region-filter" className="block text-sm font-medium text-foreground mb-1">Filter by Region</label>
+            <label htmlFor="region-filter" className="block text-sm font-medium text-foreground mb-1">क्षेत्र अनुसार फिल्टर गर्नुहोस्</label>
             <Select value={selectedRegion} onValueChange={setSelectedRegion}>
               <SelectTrigger id="region-filter" className="w-full">
-                <SelectValue placeholder="All Regions" />
+                <SelectValue placeholder="सबै क्षेत्रहरू" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Regions</SelectItem>
-                {NEPAL_DISTRICTS.slice(0, 15).map(district => ( // Limiting for brevity in example
+                <SelectItem value="all">सबै क्षेत्रहरू</SelectItem>
+                {NEPAL_DISTRICTS.slice(0, 15).map(district => ( 
                   <SelectItem key={district} value={district}>{district}</SelectItem>
                 ))}
               </SelectContent>
@@ -93,8 +116,8 @@ export default function HomePage() {
       ) : (
         <div className="text-center py-12">
           <Search size={48} className="mx-auto text-muted-foreground mb-4" />
-          <p className="text-xl text-muted-foreground">No products found matching your criteria.</p>
-          <p className="text-sm text-muted-foreground mt-2">Try adjusting your filters or search term.</p>
+          <p className="text-xl text-muted-foreground">तपाईंको मापदण्डसँग मिल्ने कुनै उत्पादनहरू भेटिएनन्।</p>
+          <p className="text-sm text-muted-foreground mt-2">आफ्नो फिल्टर वा खोज शब्द समायोजन गर्ने प्रयास गर्नुहोस्।</p>
         </div>
       )}
     </PageContainer>

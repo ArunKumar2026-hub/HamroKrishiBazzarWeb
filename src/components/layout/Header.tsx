@@ -19,19 +19,19 @@ export default function Header() {
   };
 
   const baseNavItems = [
-    { href: '/', label: 'Products' },
-    { href: '/trending-products', label: 'Trending' },
+    { href: '/', label: 'उत्पादनहरू' },
+    { href: '/trending-products', label: 'ट्रेन्डिङ' },
   ];
 
   const farmerNavItems = [
-    { href: '/dashboard', label: 'Dashboard' },
-    { href: '/price-suggestion', label: 'Price Suggestion' },
+    { href: '/dashboard', label: 'ड्यासबोर्ड' },
+    { href: '/price-suggestion', label: 'मूल्य सुझाव' },
   ];
   
   const guestNavItems = [
-    { href: '/price-suggestion', label: 'Price Suggestion' }, // Kept public for wider use
-    { href: '/login', label: 'Login' },
-    { href: '/register', label: 'Register' },
+    { href: '/price-suggestion', label: 'मूल्य सुझाव' }, 
+    { href: '/login', label: 'लगइन' },
+    { href: '/register', label: 'दर्ता' },
   ];
 
   let navItems = [...baseNavItems];
@@ -47,7 +47,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center space-x-2 text-primary-foreground hover:opacity-90 transition-opacity">
             <Leaf size={28} />
-            <h1 className="text-2xl font-headline font-bold">HamroKrishiBazzar</h1>
+            <h1 className="text-2xl font-headline font-bold">हाम्रोकृषिबजार</h1>
           </Link>
           <nav className="flex items-center space-x-1 sm:space-x-2">
             {navItems.map((item) => (
@@ -65,10 +65,10 @@ export default function Header() {
                 onClick={handleLogout} 
                 variant="ghost" 
                 className="text-primary-foreground hover:bg-primary-foreground/10 focus:bg-primary-foreground/10 px-2 sm:px-3 py-1 text-sm sm:text-base"
-                aria-label="Logout"
+                aria-label="लगआउट"
               >
                 <LogOut size={18} className="mr-1 sm:mr-2" />
-                <span className="hidden sm:inline">Logout</span>
+                <span className="hidden sm:inline">लगआउट</span>
               </Button>
             )}
           </nav>

@@ -1,4 +1,19 @@
-import type { NepaleseDistrict, ProductCategory, ProductFreshness } from '@/types';
+
+import type { NepaleseDistrict } from '@/types';
+
+// For product categories and freshness, we'll store them as objects
+// with a value (for internal use, potentially English) and a label (for display, Nepali)
+// This makes filtering and data handling more robust if English values are needed elsewhere.
+
+export interface ProductCategoryOption {
+  value: string;
+  label: string;
+}
+export interface ProductFreshnessOption {
+  value: string;
+  label: string;
+}
+
 
 export const NEPAL_DISTRICTS: NepaleseDistrict[] = [
   "Achham", "Arghakhanchi", "Baglung", "Baitadi", "Bajhang", "Bajura", "Banke", "Bara", 
@@ -14,10 +29,21 @@ export const NEPAL_DISTRICTS: NepaleseDistrict[] = [
   "Taplejung", "Terhathum", "Udayapur"
 ];
 
-export const PRODUCT_CATEGORIES: ProductCategory[] = [
-  "Vegetables", "Fruits", "Grains", "Dairy", "Spices", "Herbs", "Pulses", "Oilseeds", "Cash Crops"
+export const PRODUCT_CATEGORIES: ProductCategoryOption[] = [
+  { value: "Vegetables", label: "तरकारीहरू" },
+  { value: "Fruits", label: "फलफूलहरू" },
+  { value: "Grains", label: "अनाजहरू" },
+  { value: "Dairy", label: "दुग्धजन्य" },
+  { value: "Spices", label: "मसलाहरू" },
+  { value: "Herbs", label: "जडिबुटीहरू" },
+  { value: "Pulses", label: "दालहरू" },
+  { value: "Oilseeds", label: "तेलहन" },
+  { value: "Cash Crops", label: "नगदे बालीहरू" }
 ];
 
-export const PRODUCT_FRESHNESS_OPTIONS: ProductFreshness[] = [
-  "Freshly Harvested", "1-2 days old", "A few days old", "Stored (Good Condition)"
+export const PRODUCT_FRESHNESS_OPTIONS: ProductFreshnessOption[] = [
+  { value: "Freshly Harvested", label: "ताजा कटनी गरिएको" },
+  { value: "1-2 days old", label: "१-२ दिन पुरानो" },
+  { value: "A few days old", label: "केही दिन पुरानो" },
+  { value: "Stored (Good Condition)", label: "भण्डारित (राम्रो अवस्था)" }
 ];

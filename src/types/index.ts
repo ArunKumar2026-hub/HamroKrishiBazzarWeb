@@ -1,19 +1,21 @@
+
 export interface Product {
   id: string;
-  name: string;
-  price: number; // in NPR
-  quantity: string; // e.g., "50 kg", "10 मन", "5 liters"
-  harvestDate: string; // Formatted date string or ISO
-  location: string; // District, Province
+  name: string; // Product name, could be in Nepali or English based on input
+  price: number; // NPR मा
+  quantity: string; // उदाहरण: "50 किलो", "10 मुठा", "5 लिटर"
+  harvestDate: string; // Format date string or ISO
+  location: string; // District, Province (Usually in English for data, can be displayed in Nepali)
   imageUrl: string;
-  category: string; // e.g., "Vegetable", "Fruit", "Grain"
-  farmerContact?: string; // Optional for direct communication
+  category: string; // Internal category key, e.g., "Vegetables", "Fruits". Should match PRODUCT_CATEGORIES value.
+  farmerContact?: string; 
   description?: string;
-  dataAiHint?: string; // For placeholder image search
+  dataAiHint?: string; // For placeholder image search, keep in English
 }
 
-export type NepaleseDistrict = string;
-export type ProductCategory = string;
+export type NepaleseDistrict = string; // These are proper nouns, often kept in English or transliterated.
+// ProductCategory and ProductFreshness types are effectively strings if using the .value from the options
+export type ProductCategory = string; 
 export type ProductFreshness = string;
 
 export interface PriceSuggestion {
