@@ -13,7 +13,20 @@ export interface Product {
   dataAiHint?: string; // For placeholder image search, keep in English
 }
 
-export type NepaleseDistrict = string; // These are proper nouns, often kept in English or transliterated.
+export interface DistrictOption {
+  value: string; // English value for internal use/filtering
+  label: string; // Nepali label for display
+}
+
+export interface ProductCategoryOption {
+  value: string;
+  label: string;
+}
+export interface ProductFreshnessOption {
+  value: string;
+  label: string;
+}
+
 // ProductCategory and ProductFreshness types are effectively strings if using the .value from the options
 export type ProductCategory = string; 
 export type ProductFreshness = string;

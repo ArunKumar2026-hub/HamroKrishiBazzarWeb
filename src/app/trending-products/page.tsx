@@ -19,7 +19,7 @@ import { getTrendingProductsAction } from './actions';
 import { TrendingUp, ListChecks, Star } from 'lucide-react';
 
 const formSchema = z.object({
-  district: z.string().min(1, { message: "कृपया एक जिल्ला चयन गर्नुहोस्।" }),
+  district: z.string().min(1, { message: "कृपया एक जिल्ला चयन गर्नुहोस्।" }), // This will be the English value
   numberOfProducts: z.number().min(1, {message: "कम्तिमा १ उत्पादन हुनुपर्छ।"}).max(10, {message: "बढीमा १० उत्पादनहरू हुन सक्छन्।"}).default(5),
 });
 
@@ -29,7 +29,7 @@ export default function TrendingProductsPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [trendingProducts, setTrendingProducts] = useState<TrendingProduct[] | null>(null);
-  const [selectedDistrict, setSelectedDistrict] = useState<string>('');
+  const [selectedDistrictLabel, setSelectedDistrictLabel] = useState<string>(''); // For display in Nepali
 
 
   const form = useForm<TrendingProductsFormValues>({
@@ -44,8 +44,12 @@ export default function TrendingProductsPage() {
     setLoading(true);
     setError(null);
     setTrendingProducts(null);
-    setSelectedDistrict(values.district);
+    
+    const districtObj = NEPAL_DISTRICTS.find(d => d.value === values.district);
+    setSelectedDistrictLabel(districtObj ? districtObj.label : values.district); // Display Nepali label
+
     try {
+      // The `values.district` is already the English value, which is expected by the AI flow
       const result = await getTrendingProductsAction(values);
       setTrendingProducts(result);
     } catch (err) {
@@ -86,7 +90,7 @@ export default function TrendingProductsPage() {
                         </FormControl>
                         <SelectContent>
                            {NEPAL_DISTRICTS.map(district => (
-                            <SelectItem key={district} value={district}>{district}</SelectItem>
+                            <SelectItem key={district.value} value={district.value}>{district.label}</SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
@@ -127,7 +131,7 @@ export default function TrendingProductsPage() {
                   <div className="flex items-center space-x-2">
                     <ListChecks className="text-accent"/>
                     <CardTitle className="font-headline text-2xl text-accent">
-                      {selectedDistrict} मा ट्रेन्डिङ
+                      {selectedDistrictLabel} मा ट्रेन्डिङ
                     </CardTitle>
                   </div>
                 </CardHeader>
@@ -136,7 +140,7 @@ export default function TrendingProductsPage() {
                     <ul className="space-y-3">
                       {trendingProducts.map((product, index) => (
                         <li key={index} className="flex justify-between items-center p-3 bg-card rounded-md shadow-sm">
-                          <span className="font-medium text-foreground">{product.productName}</span>
+                          <span className="font-medium text-card-foreground">{product.productName}</span>
                           <div className="flex items-center text-sm text-muted-foreground">
                             <Star size={16} className="mr-1 text-yellow-500 fill-yellow-400" />
                             <span>लोकप्रियता: {product.popularityScore.toLocaleString('ne-NP', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>

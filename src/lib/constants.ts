@@ -1,32 +1,88 @@
 
-import type { NepaleseDistrict } from '@/types';
+import type { DistrictOption, ProductCategoryOption, ProductFreshnessOption } from '@/types';
 
 // For product categories and freshness, we'll store them as objects
 // with a value (for internal use, potentially English) and a label (for display, Nepali)
 // This makes filtering and data handling more robust if English values are needed elsewhere.
 
-export interface ProductCategoryOption {
-  value: string;
-  label: string;
-}
-export interface ProductFreshnessOption {
-  value: string;
-  label: string;
-}
-
-
-export const NEPAL_DISTRICTS: NepaleseDistrict[] = [
-  "Achham", "Arghakhanchi", "Baglung", "Baitadi", "Bajhang", "Bajura", "Banke", "Bara", 
-  "Bardiya", "Bhaktapur", "Bhojpur", "Chitwan", "Dadeldhura", "Dailekh", "Dang", 
-  "Darchula", "Dhading", "Dhankuta", "Dhanusa", "Dolakha", "Dolpa", "Doti", "Gorkha", 
-  "Gulmi", "Humla", "Ilam", "Jajarkot", "Jhapa", "Jumla", "Kabhrepalanchok", "Kailali", 
-  "Kalikot", "Kanchanpur", "Kapilvastu", "Kaski", "Kathmandu", "Khotang", "Lalitpur", 
-  "Lamjung", "Mahottari", "Makwanpur", "Manang", "Morang", "Mugu", "Mustang", "Myagdi", 
-  "Nawalparasi East", "Nawalparasi West", "Nuwakot", "Okhaldhunga", "Palpa", "Panchthar", 
-  "Parbat", "Parsa", "Pyuthan", "Ramechhap", "Rasuwa", "Rautahat", "Rolpa", "Rukum East", 
-  "Rukum West", "Rupandehi", "Salyan", "Sankhuwasabha", "Saptari", "Sarlahi", "Sindhuli", 
-  "Sindhupalchok", "Siraha", "Solukhumbu", "Sunsari", "Surkhet", "Syangja", "Tanahun", 
-  "Taplejung", "Terhathum", "Udayapur"
+export const NEPAL_DISTRICTS: DistrictOption[] = [
+  { value: "Achham", label: "अछाम" },
+  { value: "Arghakhanchi", label: "अर्घाखाँची" },
+  { value: "Baglung", label: "बागलुङ" },
+  { value: "Baitadi", label: "बैतडी" },
+  { value: "Bajhang", label: "बझाङ" },
+  { value: "Bajura", label: "बाजुरा" },
+  { value: "Banke", label: "बाँके" },
+  { value: "Bara", label: "बारा" },
+  { value: "Bardiya", label: "बर्दिया" },
+  { value: "Bhaktapur", label: "भक्तपुर" },
+  { value: "Bhojpur", label: "भोजपुर" },
+  { value: "Chitwan", label: "चितवन" },
+  { value: "Dadeldhura", label: "डडेलधुरा" },
+  { value: "Dailekh", label: "दैलेख" },
+  { value: "Dang", label: "दाङ" },
+  { value: "Darchula", label: "दार्चुला" },
+  { value: "Dhading", label: "धादिङ" },
+  { value: "Dhankuta", label: "धनकुटा" },
+  { value: "Dhanusa", label: "धनुषा" },
+  { value: "Dolakha", label: "दोलखा" },
+  { value: "Dolpa", label: "डोल्पा" },
+  { value: "Doti", label: "डोटी" },
+  { value: "Gorkha", label: "गोरखा" },
+  { value: "Gulmi", label: "गुल्मी" },
+  { value: "Humla", label: "हुम्ला" },
+  { value: "Ilam", label: "इलाम" },
+  { value: "Jajarkot", label: "जाजरकोट" },
+  { value: "Jhapa", label: "झापा" },
+  { value: "Jumla", label: "जुम्ला" },
+  { value: "Kabhrepalanchok", label: "काभ्रेपलाञ्चोक" },
+  { value: "Kailali", label: "कैलाली" },
+  { value: "Kalikot", label: "कालिकोट" },
+  { value: "Kanchanpur", label: "कञ्चनपुर" },
+  { value: "Kapilvastu", label: "कपिलवस्तु" },
+  { value: "Kaski", label: "कास्की" },
+  { value: "Kathmandu", label: "काठमाडौं" },
+  { value: "Khotang", label: "खोटाङ" },
+  { value: "Lalitpur", label: "ललितपुर" },
+  { value: "Lamjung", label: "लमजुङ" },
+  { value: "Mahottari", label: "महोत्तरी" },
+  { value: "Makwanpur", label: "मकवानपुर" },
+  { value: "Manang", label: "मनाङ" },
+  { value: "Morang", label: "मोरङ" },
+  { value: "Mugu", label: "मुगु" },
+  { value: "Mustang", label: "मुस्ताङ" },
+  { value: "Myagdi", label: "म्याग्दी" },
+  { value: "Nawalparasi East", label: "नवलपरासी पूर्व" },
+  { value: "Nawalparasi West", label: "नवलपरासी पश्चिम" },
+  { value: "Nuwakot", label: "नुवाकोट" },
+  { value: "Okhaldhunga", label: "ओखलढुंगा" },
+  { value: "Palpa", label: "पाल्पा" },
+  { value: "Panchthar", label: "पाँचथर" },
+  { value: "Parbat", label: "पर्वत" },
+  { value: "Parsa", label: "पर्सा" },
+  { value: "Pyuthan", label: "प्युठान" },
+  { value: "Ramechhap", label: "रामेछाप" },
+  { value: "Rasuwa", label: "रसुवा" },
+  { value: "Rautahat", label: "रौतहट" },
+  { value: "Rolpa", label: "रोल्पा" },
+  { value: "Rukum East", label: "रुकुम पूर्व" },
+  { value: "Rukum West", label: "रुकुम पश्चिम" },
+  { value: "Rupandehi", label: "रुपन्देही" },
+  { value: "Salyan", label: "सल्यान" },
+  { value: "Sankhuwasabha", label: "संखुवासभा" },
+  { value: "Saptari", label: "सप्तरी" },
+  { value: "Sarlahi", label: "सर्लाही" },
+  { value: "Sindhuli", label: "सिन्धुली" },
+  { value: "Sindhupalchok", label: "सिन्धुपाल्चोक" },
+  { value: "Siraha", label: "सिराहा" },
+  { value: "Solukhumbu", label: "सोलुखुम्बु" },
+  { value: "Sunsari", label: "सुनसरी" },
+  { value: "Surkhet", label: "सुर्खेत" },
+  { value: "Syangja", label: "स्याङ्जा" },
+  { value: "Tanahun", label: "तनहुँ" },
+  { value: "Taplejung", label: "ताप्लेजुङ" },
+  { value: "Terhathum", label: "तेह्रथुम" },
+  { value: "Udayapur", label: "उदयपुर" }
 ];
 
 export const PRODUCT_CATEGORIES: ProductCategoryOption[] = [

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -23,7 +23,7 @@ import { useAuth } from '@/contexts/AuthContext';
 const formSchema = z.object({
   commodity: z.string().min(2, { message: "वस्तुको नाम कम्तिमा २ अक्षरको हुनुपर्छ।" }),
   freshness: z.string().min(1, { message: "कृपया ताजगी चयन गर्नुहोस्।" }),
-  region: z.string().min(1, { message: "कृपया एक क्षेत्र चयन गर्नुहोस्।" }),
+  region: z.string().min(1, { message: "कृपया एक क्षेत्र चयन गर्नुहोस्।" }), // This will be the English value
 });
 
 type PriceSuggestionFormValues = z.infer<typeof formSchema>;
@@ -48,6 +48,7 @@ export default function PriceSuggestionPage() {
     setError(null);
     setSuggestion(null);
     try {
+      // The `values.region` is already the English value, which is expected by the AI flow
       const result = await suggestProductPriceAction(values);
       setSuggestion(result);
     } catch (err) {
@@ -121,11 +122,9 @@ export default function PriceSuggestionPage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {PRODUCT_FRESHNESS_OPTIONS.map(option => {
-                             const optValue = typeof option === 'object' ? option.value : option;
-                             const optLabel = typeof option === 'object' ? option.label : option;
-                            return <SelectItem key={optValue} value={optValue}>{optLabel}</SelectItem>
-                          })}
+                          {PRODUCT_FRESHNESS_OPTIONS.map(option => (
+                            <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -146,7 +145,7 @@ export default function PriceSuggestionPage() {
                         </FormControl>
                         <SelectContent>
                            {NEPAL_DISTRICTS.map(district => (
-                            <SelectItem key={district} value={district}>{district}</SelectItem>
+                            <SelectItem key={district.value} value={district.value}>{district.label}</SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
