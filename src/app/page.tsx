@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -9,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/components/ui/input';
 import { PRODUCT_CATEGORIES, NEPAL_DISTRICTS } from '@/lib/constants';
 import { Search } from 'lucide-react';
+import Image from 'next/image';
 
 const mockProducts: Product[] = [
   { id: '1', name: 'ताजा गोलभेडा', price: 80, quantity: '50 किलो', harvestDate: '2024-07-20', location: 'Kathmandu', category: 'Vegetables', imageUrl: 'https://placehold.co/600x400.png', description: 'रसाइला रातो गोलभेडा, सलाद र खाना पकाउनको लागि उत्तम।', dataAiHint: 'tomatoes vegetable' },
@@ -40,7 +40,16 @@ export default function HomePage() {
 
   return (
     <PageContainer>
-      <div className="text-center mb-12">
+      <div className="text-center mb-12 flex flex-col items-center">
+        <div className="mb-4">
+          <Image 
+            src="/logo.png"
+            alt="हाम्रो कृषि बजार लोगो"
+            width={300}
+            height={300}
+            priority
+          />
+        </div>
         <h1 className="text-4xl font-headline font-bold text-primary mb-2">ताजा कृषि उपजहरू</h1>
         <p className="text-lg text-muted-foreground">नेपाली किसानहरूबाट सिधै उत्कृष्ट स्थानीय उत्पादनहरू फेला पार्नुहोस्।</p>
       </div>
