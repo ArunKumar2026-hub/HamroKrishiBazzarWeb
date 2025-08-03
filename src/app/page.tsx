@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -28,26 +29,26 @@ export default function HomePage() {
     return mockProducts.filter(product => {
       const matchesSearchTerm = product.name.toLowerCase().includes(searchTerm.toLowerCase()) || product.description?.toLowerCase().includes(searchTerm.toLowerCase());
       
-      // For category filtering, selectedCategory holds the Nepali label. We need its English value.
-      const categoryObject = PRODUCT_CATEGORIES.find(c => c.label === selectedCategory);
-      const categoryValueToFilter = categoryObject ? categoryObject.value : selectedCategory; // Fallback if not found, or 'all'
+      const categoryObject = PRODUCT_CATEGORIES.find(c => c.value === selectedCategory);
+      const matchesCategory = selectedCategory === 'all' || (categoryObject && product.category === categoryObject.value);
       
-      const matchesCategory = selectedCategory === 'all' || product.category === categoryValueToFilter;
-      const matchesRegion = selectedRegion === 'all' || product.location === selectedRegion; // selectedRegion is English
+      const matchesRegion = selectedRegion === 'all' || product.location === selectedRegion;
       return matchesSearchTerm && matchesCategory && matchesRegion;
     });
   }, [searchTerm, selectedCategory, selectedRegion]);
+
 
   return (
     <PageContainer>
       <div className="text-center mb-12 flex flex-col items-center">
         <div className="mb-4">
           <Image 
-            src="/logo.png"
+            src="https://placehold.co/300x300.png"
             alt="हाम्रो कृषि बजार लोगो"
             width={300}
             height={300}
             priority
+            data-ai-hint="logo agriculture"
           />
         </div>
         <h1 className="text-4xl font-headline font-bold text-primary mb-2">ताजा कृषि उपजहरू</h1>
@@ -77,7 +78,7 @@ export default function HomePage() {
               <SelectContent>
                 <SelectItem value="all">सबै श्रेणीहरू</SelectItem>
                 {PRODUCT_CATEGORIES.map(category => (
-                  <SelectItem key={category.value} value={category.label}>{category.label}</SelectItem>
+                  <SelectItem key={category.value} value={category.value}>{category.label}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
