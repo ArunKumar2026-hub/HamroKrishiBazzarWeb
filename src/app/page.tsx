@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useMemo } from 'react';
+import Image from 'next/image';
 import PageContainer from '@/components/shared/PageContainer';
 import ProductCard from '@/components/products/ProductCard';
 import type { Product } from '@/types';
@@ -40,9 +41,15 @@ export default function HomePage() {
   return (
     <PageContainer>
       <div className="text-center mb-12 flex flex-col items-center">
-        <div className="mb-6 bg-primary text-primary-foreground rounded-lg p-6 w-full max-w-2xl flex items-center justify-center shadow-lg">
-          <Leaf size={40} className="mr-4" />
-          <h1 className="text-4xl font-headline font-bold">हाम्रोकृषिबजार</h1>
+        {/* Placeholder for your logo. Replace '/logo.png' in the public folder */}
+        <div className="mb-6 relative w-48 h-32 md:w-64 md:h-48">
+             <Image
+                src="/logo.png" 
+                alt="हाम्रो कृषि बजार लोगो"
+                width={256}
+                height={192}
+                priority
+             />
         </div>
         
         <h2 className="text-3xl font-headline font-bold text-card-foreground mb-2">ताजा कृषि उपजहरू</h2>
