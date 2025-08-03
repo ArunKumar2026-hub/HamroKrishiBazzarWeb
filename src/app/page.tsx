@@ -41,13 +41,12 @@ export default function HomePage() {
   return (
     <PageContainer>
       <div className="text-center mb-12 flex flex-col items-center">
-        {/* Placeholder for your logo. Replace '/logo.png' in the public folder */}
-        <div className="mb-6 relative w-48 h-32 md:w-64 md:h-48">
+        <div className="mb-6 relative w-48 h-48 md:w-64 md:h-64">
              <Image
                 src="/logo.png" 
                 alt="हाम्रो कृषि बजार लोगो"
                 width={256}
-                height={192}
+                height={256}
                 priority
              />
         </div>
