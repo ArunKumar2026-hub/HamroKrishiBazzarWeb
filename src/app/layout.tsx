@@ -19,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="ne">
       <head>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4561309896104586"
+        <script type='text/javascript' src='//spinachhypocrisy.com/e8/dc/e2/e8dce2a2976598533a85aa6c4d136d60.js'></script>        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4561309896104586"
           crossOrigin="anonymous"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
